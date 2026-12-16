@@ -9,11 +9,13 @@
     --font:system-ui,-apple-system, sans-serif;
 }
 
-  {
+*{
     /* Hitung padding dan border dalam ukuran lebar atau tinggi */
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;  
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+  
+ 
 }
 
 html{
@@ -47,5 +49,9 @@ ul{
 
 header{
   /* Biar navbar tetap nempel di atas walau discroll */
-  
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
