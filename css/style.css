@@ -1,0 +1,51 @@
+:root{
+    /* Daftar warna dan font utama biar gampang di ganti satu tempat */
+    --bg:#ffffff;
+    --bg-soft:#f4f6f8;
+    --text:#111827;
+    --muted:#4b5563;
+    --primary:#2563eb;
+    --border: #e5e7eb;
+    --font:system-ui,-apple-system, sans-serif;
+}
+
+  {
+    /* Hitung padding dan border dalam ukuran lebar atau tinggi */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;  
+}
+
+html{
+    /* Bikin perpindahan lebih halus */
+    scroll-behavior:smooth;
+}
+body{
+    min-width:320px;
+    margin:0;
+    /* cegah scroll ke samping kalau ada elemen yang sedikit melebar */
+    overflow-x:hidden;
+    background:var(--bg);
+    font-family:var(--font);
+    line-height: 1.6;
+}
+
+img{
+  /*Biar gambar tidak melebar keluar dari wadahnya*/
+  max-width:100%;
+  display:block;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+ul{
+  list-style:none;
+}
+
+header{
+  /* Biar navbar tetap nempel di atas walau discroll */
+  
+}
