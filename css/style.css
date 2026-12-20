@@ -27,7 +27,8 @@ body{
     margin:0;
     /* cegah scroll ke samping kalau ada elemen yang sedikit melebar */
     overflow-x:hidden;
-    background:var(--bg);
+    background:var(--bg-soft);
+    color:var(--text);
     font-family:var(--font);
     line-height: 1.6;
 }
@@ -54,4 +55,36 @@ header{
   z-index:10;
   background:var(--bg-soft);
   border-bottom:1px solid var(--border);
+}
+
+nav{
+  max-width:1000px;
+  margin:0 auto;
+  padding:0.9rem 1.25rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap: 0.75rem;
+}
+
+nav a{
+  font-weight:700;
+  font-size:1.15rem;
+}
+
+nav ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 1.25rem;
+}
+
+nav ul a{
+  color:var(--muted);
+  font-weight:500;
+}
+
+nav ul a:hover{
+  /*Ganti warna teks link pas kursor diarahkan ke atasnya*/
+  color:var(--primary);
 }
