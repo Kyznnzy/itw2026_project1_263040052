@@ -22,6 +22,7 @@ html{
     /* Bikin perpindahan lebih halus */
     scroll-behavior:smooth;
 }
+
 body{
     min-width:320px;
     margin:0;
@@ -48,6 +49,18 @@ ul{
   list-style:none;
 }
 
+/* Animasi masuk halus saat halaman dibuka */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(14px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
 header{
   /* Biar navbar tetap nempel di atas walau discroll */
   position:sticky;
@@ -66,6 +79,7 @@ nav{
   align-items:center;
   flex-wrap:wrap;
   gap: 0.75rem;
+  position:relative
 }
 
 nav a{
@@ -73,18 +87,154 @@ nav a{
   font-size:1.15rem;
 }
 
+/* Sembuyikan Checbox toggle tapi tetap bisa dioprasikan keyboard */
+.menu-toggle{
+  position:absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tombol hamburger untuk layar kecil (tampilan di bawah  768px) */
+.hamburger{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.hamburger span{
+  display:block;
+  width: 24px;
+  height: 2px;
+  background:var(--text);
+  border-radius: 2px;
+ /* Transisi halus saat tombol hamburger di klik */
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Menu navigasi di layar kecil: tertutup secara default dengan transisi*/
 nav ul{
-  display:flex;
-  flex-wrap:wrap;
-  gap: 1.25rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease,  padding-top 0.3s ease
+}
+
+/* Buka menu saat checkbox toggle dicentang */
+.menu-toggle:checked ~  ul{
+  max-height: 280px;
+  opacity: 1;
+  padding-top: 0.5rem;
+}
+
+/* Ubah 3 garis hamburger menjadi tanda silang (x) saat menu dibuka */
+ .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+  transform: translatey(7px) rotate(45deg); 
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(2) {
+  opacity:0;
+}
+
+.menu-toggle:checked ~ .hamburger span:nth-child(3) {
+   translatey(-7px) rotate(-45deg);
 }
 
 nav ul a{
   color:var(--muted);
   font-weight:500;
+  /* Transisi halus saat kursol di arahkan ke link navigasi*/
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 nav ul a:hover{
   /*Ganti warna teks link pas kursor diarahkan ke atasnya*/
   color:var(--primary);
 }
+
+/* Section Umum */
+section{
+  max-width:1000px;
+  margin:0 auto;
+  padding:3.5rem 1.25rem;
+  /* kasih jarak atas saat lompat ke section biar ga ketutupan navbar sticky */
+  scroll-margin-top:4rem;
+}
+
+h1{
+  /* Ukuran Font otomatis menyesuaikan lebar layar */
+  font-size:clamp(1.8rem, 4vw, 2.75rem);
+  line-height:1.2;
+  margin-bottom:0.75rem;
+}
+
+h2{
+  font-size:clamp(1.4rem, 3vw, 1.85rem);
+  margin-bottom:1rem;
+}
+
+h3{
+  font-size:1.1rem;
+  margin-bottom:0.4rem;
+}
+
+p{
+  color:var(--muted);
+}
+
+/* Hero*/
+.hero{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0.75rem;
+}
+
+.hero>*{
+  /* Terapkan animasi masuk fadeUp saat halaman dibuka */
+  animation:fadeUp 0.6s ease-out both;
+}
+
+/* Bingkai foto profil bulat pada foto profil */
+.hero img{
+  width:150px;
+  height: 150px;
+  /* Potong foto biar proporsional dan ga gepeng */
+  object-fit:cover;
+  /* Bikin foto profil jadi bulat sempurna */
+  object-position: top;
+  border-radius: 50%;
+  /* Garis bingkai di sekeliling foto profil */
+  border: 3px solid var(--primary);
+  /* jarak tipis di sekeliling foto */
+  padding: 3px;
+  background:var(--bg);
+}
+
+.hero a,
+button[type="submit"] {
+  display:inline-block;
+  margin-top:0.5rem;
+ padding:0.65rem 1.2rem;
+  background:var(--primary);
+  color:#ffffff;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  /* Transisi halus saat tombol di klik */
+  transition:opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero a:hover,
+button[type="submit"]:hover{
+  opacity:0.9;
+  transform:translateY(-2px);
+} 

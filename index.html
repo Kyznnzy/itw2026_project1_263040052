@@ -8,11 +8,22 @@
 
 </head>
 
-<body>
+<body id="top">
+
+    <!-- Navigasi Stick + Hamburger Menu -->
     <header>
         <nav aria-label=" Navigation Utama">
-             <a href="#top">Muhammad Zaki Maulana</a>
-             <ul>
+             <a href="#top" class="logo">Muhammad Zaki Maulana</a>
+
+    <!-- Checkbox tersembuyin untuk toggle menu di HP -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Buka menu Navigasi">
+    <label for="menu-toggle" class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+     </label>
+
+             <ul> class="nav-menu">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -22,26 +33,36 @@
     </header>
 
      <main>
+        <!-- 1. Section Hero -->
         <section id="hero">
-            <img src="foto.jpeg" alt="Foto Profil Muhammad Zaki Maulana">
+            <img src="img/foto.jpeg" alt="Foto Profil Muhammad Zaki Maulana">
             <h1>Welcome to My Portfolio</h1>
-            <p>Saya sedang menempuh studi dan mendalamin peran sebagai Software Engineer.</p>
+            <p>Saya sedang menempuh studi dan mendalami peran sebagai Software Engineer.</p>
             <a href="#projects">Lihat Projects</a>
         </section>
 
+         <!-- 2. Section About -->
         <section id="about">
             <h2>About</h2>
-            <p>Saya sedang menempuh studi dan mendalami dasar pengembamgan Web dengan HTML dan CSS,</p>
+            <p>Saya sedang menempuh studi dan mendalami dasar pengembangan Web dengan HTML dan CSS,</p>
         </section> 
         
+         <!-- 3. Section Skills -->
         <section id="skills">
             <h2>Skills</h2>
             <ul>
-                <li>HTML</li>
-                <li>CSS</li>
+            <li>    
+                <h3>HTML</h3>
+                <p></p>
+            </li>
+            <li>
+                <h3>CSS</h3>
+                <p></p>
+            </li>
             </ul>
         </section>
 
+         <!-- 4. Section Projects -->
         <section id="projects">
             <h2>Projects</h2>
             
@@ -67,17 +88,37 @@
             </article>
         </section>
 
+            <!-- 5. Section Contact -->
         <section id="contact">
             <h2>Contact</h2>
             <p>Email: <a href="mailto:muhammadzaki23082008@gmail.com">muhammadzaki23082008@gmail.com</a></p>
             <p>Phone: <a href="tel:08123456789">08123456789</a></p>
             <p>Instagram: <a href="https://www.instagram.com/kyznnskie/" target="_blank">Kyznnskie</a></p>
+
+            <form action="#" method="post">
+                <div>
+                    <label for="name">Nama</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div>
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit">Kirim</button>
+            </form>
         </section>
+      </main>
 
-
-
-
-
+      <footer>
+        <p>&copy; 2026 Muhammad Zaki Maulana</p>
+        </footer>
 
 </body>
 </html>
