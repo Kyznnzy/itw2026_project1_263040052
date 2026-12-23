@@ -88,17 +88,18 @@ nav > a {
 }
 
 /* Sembuyikan Checbox toggle tapi tetap bisa dioprasikan keyboard */
-.menu-toggle{
+.menu-toggle {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-/* Tombol hamburger untuk layar kecil (tampilan di bawah  768px) */
+/* Tombol 3 garis hamburger (tampilan di bawah  768px) */
 .hamburger {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
   width: 36px;
   height: 36px;
@@ -118,34 +119,34 @@ nav > a {
 
 /* Menu navigasi di layar kecil: tertutup secara default dengan transisi*/
 nav ul {
-  width: auto;
+  width: 100%;
+  display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  max-height: none;
-  overflow: visible;
-  opacity: 1;
+  gap: 0.75rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
   padding-top: 0;
   transition: max-height 0.3s ease, opacity 0.25s ease, padding-top 0.3s ease;
 }
 
 /* Buka menu saat checkbox toggle dicentang */
-.menu-toggle:checked ~  ul.nav-menu {
+.menu-toggle:checked ~ ul.nav-menu {
   max-height: 280px;
   opacity: 1;
   padding-top: 0.5rem;
 }
 
 /* Ubah 3 garis hamburger menjadi tanda silang (x) saat menu dibuka */
- .menu-toggle:checked + .hamburger span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg); 
+ .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+   transform: translateY(7px) rotate(45deg); 
 }
 
-.menu-toggle:checked + .hamburger span:nth-child(2) {
+.menu-toggle:checked ~ .hamburger span:nth-child(2) {
   opacity:0;
 }
 
-.menu-toggle:checked + .hamburger span:nth-child(3) {
+.menu-toggle:checked ~ .hamburger span:nth-child(3) {
    transform: translateY(-7px) rotate(-45deg);
 }
 
@@ -226,7 +227,7 @@ p {
   background:var(--bg);
 }
 
-@media (min-width: 768px){
+@media (min-width: 768px) {
   .hero{
     flex-direction: row;
     justify-content: space-between;
@@ -393,6 +394,7 @@ nav ul {
   gap: 1.25rem;
   max-height: none;
   overflow: visible;
+  opacity: 1;
   padding-top: 0;
 }
 
