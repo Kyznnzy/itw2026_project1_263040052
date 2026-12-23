@@ -118,13 +118,14 @@ nav > a {
 
 /* Menu navigasi di layar kecil: tertutup secara default dengan transisi*/
 nav ul {
-  width: 100%;
-  display: flex;
+  width: auto;
   flex-direction: column;
-  gap: 0.75rem;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+  padding-top: 0;
   transition: max-height 0.3s ease, opacity 0.25s ease, padding-top 0.3s ease;
 }
 
